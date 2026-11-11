@@ -10,13 +10,24 @@ This project is a simple learning repo for integrating the latest [Loops JavaScr
 npm install
 ```
 
-2. Add your API key:
+2. Use the local Loops JS SDK (sibling `../loops-js` repo). Make sure it is built:
 
 ```bash
-export LOOPS_API_KEY="your-api-key"
+cd ../loops-js && npm run build && cd -
 ```
 
-3. Run locally:
+`package.json` already depends on `"loops": "file:../loops-js"`.
+
+3. Add credentials to `.env`:
+
+```bash
+LOOPS_API_KEY=your-api-key
+LOOPS_SIGNING_SECRET=whsec_your-signing-secret
+```
+
+The signing secret is from Loops → Settings → Webhooks.
+
+4. Run locally:
 
 ```bash
 npm run dev
@@ -34,6 +45,23 @@ npm run dev
 - `POST /api/events` - send an event (`loops.sendEvent()`)
 - `GET /api/transactional` - list transactional emails (`loops.listTransactionalEmails()`)
 - `POST /api/transactional` - send transactional email (`loops.sendTransactionalEmail()`)
+- `POST /api/webhooks` - verify inbound Loops webhooks (`verifyWebhook()`)
+- `GET /api/webhooks` - check that the route is up and whether `LOOPS_SIGNING_SECRET` is set
+
+## Testing webhooks locally
+
+1. Start this app: `npm run dev` (http://localhost:3010)
+2. In your local Loops app, set the webhook URL to:
+
+```text
+http://localhost:3010/api/webhooks
+```
+
+3. Paste the signing secret into `.env` as `LOOPS_SIGNING_SECRET`, then restart the Next server.
+4. Send a test event from Settings → Webhooks.
+5. You should see a verified payload in the Next.js terminal, and a `2xx` in Loops webhook history.
+
+If verification fails, the route returns `400`/`401` with a `code` (`INVALID_SIGNATURE`, `INVALID_TIMESTAMP`, etc.) and logs the failure.
 
 ## Why this repo is useful
 

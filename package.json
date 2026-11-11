@@ -9,7 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "loops": "^7.0.0",
+    "loops": "file:../loops-js",
     "next": "13.5.4",
     "react": "^18",
     "react-dom": "^18"
