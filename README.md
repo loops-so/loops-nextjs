@@ -2,6 +2,8 @@
 
 This project is a simple learning repo for integrating the latest [Loops JavaScript SDK](https://loops.so/docs/sdks/javascript) in a Next.js App Router app.
 
+For a complete onboarding example, see the [Next.js starter with Clerk and Loops](https://github.com/loops-so/nextjs-clerk-loops-starter). You can [deploy it from Vercel](https://vercel.com/templates/next.js/onboarding-emails-with-nextjs-clerk-and-loops).
+
 ## Setup
 
 1. Install dependencies:
